@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FreshMart — Billing System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="page active">
+    <div class="login-bg">
+      <div class="login-orb orb1"></div>
+      <div class="login-orb orb2"></div>
+      <div class="login-orb orb3"></div>
+    </div>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon">🛒</div>
+        <h1>FreshMart</h1>
+        <p>Billing Management System</p>
+      </div>
+      <form id="login-form" onsubmit="return false">
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="admin@grocery.com" autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <div id="login-error" class="error-msg" style="display:none"></div>
+        <button class="btn-primary full" id="login-btn" onclick="login()">Sign In</button>
+        <div class="login-hint">
+          <strong>Admin:</strong> admin@grocery.com / admin123<br>
+          <strong>Cashier:</strong> cashier@grocery.com / cashier123
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="app" class="page">
+    <!-- SIDEBAR -->
+    <aside id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon-sm">🛒</span>
+        <span>FreshMart</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+          <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" data-page="billing" onclick="navigate('billing')">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+          New Bill
+        </a>
+        <a class="nav-item" data-page="invoices" onclick="navigate('invoices')">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          Invoices
+        </a>
+        <a class="nav-item" data-page="products" onclick="navigate('products')">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          Products
+        </a>
+        <a class="nav-item" data-page="customers" onclick="navigate('customers')">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          Customers
+        </a>
+        <a class="nav-item admin-only" data-page="reports" onclick="navigate('reports')">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+          Reports
+        </a>
+        <a class="nav-item admin-only" data-page="users" onclick="navigate('users')">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4c1.4 0 2.8 1.1 2.8 2.5S13.4 10 12 10c-1.4 0-2.8-1.1-2.8-2.5S10.6 5 12 5zm0 9c-2.3 0-4.3-1.1-5.6-2.9C7.7 9.9 9.8 9 12 9s4.3.9 5.6 2.1C16.3 12.9 14.3 14 12 14z"/></svg>
+          Users
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-badge">
+          <div class="user-avatar" id="user-avatar">A</div>
+          <div class="user-info">
+            <div id="user-name">Admin</div>
+            <div id="user-role" class="user-role">admin</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="content-page active">
+        <div class="page-header">
+          <div>
+            <h2>Dashboard</h2>
+            <p class="page-sub" id="dashboard-greeting">Good morning</p>
+          </div>
+          <button class="btn-primary" onclick="navigate('billing')">+ New Bill</button>
+        </div>
+        <div class="stat-grid" id="stat-grid"></div>
+        <div class="charts-grid">
+          <div class="chart-card wide">
+            <div class="chart-header"><h3>Sales — Last 7 Days</h3></div>
+            <div class="bar-chart" id="sales-chart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Top Products</h3></div>
+            <div id="top-products-list"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Payment Methods</h3></div>
+            <div id="payment-chart"></div>
+          </div>
+        </div>
+        <div class="chart-card" style="margin-top:1.5rem">
+          <div class="chart-header"><h3>⚠ Low Stock Alerts</h3></div>
+          <div id="low-stock-list"></div>
+        </div>
+      </section>
+
+      <!-- BILLING -->
+      <section id="page-billing" class="content-page">
+        <div class="page-header">
+          <div><h2>New Bill</h2><p class="page-sub">Create a new invoice</p></div>
+        </div>
+        <div class="billing-layout">
+          <div class="billing-left">
+            <div class="card">
+              <div class="card-title">Customer</div>
+              <div class="search-row">
+                <input type="text" id="customer-search" placeholder="Search by name or phone…" oninput="searchCustomer(this.value)">
+                <button class="btn-secondary" onclick="showModal('add-customer-modal')">+ New</button>
+              </div>
+              <div id="customer-dropdown" class="dropdown" style="display:none"></div>
+              <div id="selected-customer" class="selected-customer" style="display:none"></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Add Products</div>
+              <div class="search-row">
+                <input type="text" id="product-search" placeholder="Search by name or barcode…" oninput="searchProduct(this.value)">
+              </div>
+              <div id="product-dropdown" class="dropdown" style="display:none"></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Cart</div>
+              <div id="cart-items"></div>
+              <div id="cart-empty" class="empty-state small">No items yet. Search and add products above.</div>
+            </div>
+          </div>
+          <div class="billing-right">
+            <div class="card invoice-summary">
+              <div class="card-title">Invoice Summary</div>
+              <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">$0.00</span></div>
+              <div class="summary-row">
+                <span>Discount</span>
+                <div class="discount-input"><input type="number" id="discount-input" min="0" max="100" value="0" oninput="recalcTotals()">%</div>
+              </div>
+              <div class="summary-row"><span>Tax (9% GST)</span><span id="sum-tax">$0.00</span></div>
+              <div class="summary-row total-row"><span>TOTAL</span><span id="sum-total">$0.00</span></div>
+              <div class="payment-methods">
+                <div class="card-title" style="margin-bottom:.75rem">Payment Method</div>
+                <div class="pm-options">
+                  <label class="pm-opt selected" data-method="cash"><input type="radio" name="pm" value="cash" checked> 💵 Cash</label>
+                  <label class="pm-opt" data-method="card"><input type="radio" name="pm" value="card"> 💳 Card</label>
+                  <label class="pm-opt" data-method="paynow"><input type="radio" name="pm" value="paynow"> 📱 PayNow</label>
+                </div>
+              </div>
+              <button class="btn-primary full large" id="create-invoice-btn" onclick="createInvoice()">
+                Generate Invoice
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVOICES -->
+      <section id="page-invoices" class="content-page">
+        <div class="page-header">
+          <div><h2>Invoices</h2><p class="page-sub">All transactions</p></div>
+          <div class="filter-row">
+            <input type="date" id="inv-from" onchange="loadInvoices()">
+            <input type="date" id="inv-to" onchange="loadInvoices()">
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead><tr><th>Invoice #</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody id="invoices-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRODUCTS -->
+      <section id="page-products" class="content-page">
+        <div class="page-header">
+          <div><h2>Products</h2><p class="page-sub" id="product-count">Loading…</p></div>
+          <div class="header-actions">
+            <input type="text" class="search-input" placeholder="Search products…" oninput="filterProducts(this.value)" id="product-filter">
+            <button class="btn-primary admin-only" onclick="showModal('add-product-modal')">+ Add Product</button>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Unit</th><th>Barcode</th><th class="admin-only">Actions</th></tr></thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section id="page-customers" class="content-page">
+        <div class="page-header">
+          <div><h2>Customers</h2><p class="page-sub" id="customer-count">Loading…</p></div>
+          <div class="header-actions">
+            <input type="text" class="search-input" placeholder="Search customers…" oninput="filterCustomers(this.value)" id="customer-filter">
+            <button class="btn-primary" onclick="showModal('add-customer-modal')">+ Add Customer</button>
+          </div>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Visits</th><th>Total Spent</th><th>Actions</th></tr></thead>
+            <tbody id="customers-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="page-reports" class="content-page">
+        <div class="page-header">
+          <div><h2>Sales Reports</h2><p class="page-sub">Analytics &amp; insights</p></div>
+          <div class="filter-row">
+            <select id="report-range" onchange="loadReport()">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-card wide">
+            <div class="chart-header"><h3>Daily Revenue</h3></div>
+            <div class="bar-chart" id="report-sales-chart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Category Breakdown</h3></div>
+            <div id="report-category-chart"></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header"><h3>Top 5 Products</h3></div>
+            <div id="report-top-products"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="page-users" class="content-page">
+        <div class="page-header">
+          <div><h2>User Management</h2><p class="page-sub">Manage staff accounts</p></div>
+          <button class="btn-primary" onclick="showModal('add-user-modal')">+ Add User</button>
+        </div>
+        <div class="table-card">
+          <table class="data-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modal-overlay" class="modal-overlay" onclick="closeModal(event)">
+    <!-- Invoice Detail Modal -->
+    <div id="invoice-modal" class="modal" style="display:none">
+      <div class="modal-header"><h3>Invoice Detail</h3><button class="modal-close" onclick="hideModal('invoice-modal')">✕</button></div>
+      <div id="invoice-detail-content"></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="printInvoice()">🖨 Print</button>
+        <button class="btn-danger" id="void-btn" onclick="voidInvoice()">Void Invoice</button>
+      </div>
+    </div>
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="modal" style="display:none">
+      <div class="modal-header"><h3 id="product-modal-title">Add Product</h3><button class="modal-close" onclick="hideModal('add-product-modal')">✕</button></div>
+      <input type="hidden" id="edit-product-id">
+      <div class="form-grid">
+        <div class="field"><label>Product Name *</label><input id="pm-name" type="text" placeholder="e.g. Basmati Rice"></div>
+        <div class="field"><label>Category *</label><input id="pm-category" type="text" placeholder="e.g. Grains" list="cat-list"><datalist id="cat-list"></datalist></div>
+        <div class="field"><label>Price ($) *</label><input id="pm-price" type="number" step="0.01" min="0" placeholder="0.00"></div>
+        <div class="field"><label>Stock *</label><input id="pm-stock" type="number" min="0" placeholder="0"></div>
+        <div class="field"><label>Unit</label><input id="pm-unit" type="text" placeholder="e.g. kg, bottle, pack"></div>
+        <div class="field"><label>Barcode</label><input id="pm-barcode" type="text" placeholder="Optional"></div>
+      </div>
+      <div class="modal-actions"><button class="btn-primary" onclick="saveProduct()">Save Product</button></div>
+    </div>
+    <!-- Add Customer Modal -->
+    <div id="add-customer-modal" class="modal" style="display:none">
+      <div class="modal-header"><h3 id="customer-modal-title">Add Customer</h3><button class="modal-close" onclick="hideModal('add-customer-modal')">✕</button></div>
+      <input type="hidden" id="edit-customer-id">
+      <div class="form-grid">
+        <div class="field"><label>Full Name *</label><input id="cm-name" type="text" placeholder="Full name"></div>
+        <div class="field"><label>Phone *</label><input id="cm-phone" type="text" placeholder="+65 9xxx xxxx"></div>
+        <div class="field"><label>Email</label><input id="cm-email" type="email" placeholder="email@example.com"></div>
+        <div class="field full-width"><label>Address</label><input id="cm-address" type="text" placeholder="Street address"></div>
+      </div>
+      <div class="modal-actions"><button class="btn-primary" onclick="saveCustomer()">Save Customer</button></div>
+    </div>
+    <!-- Add User Modal -->
+    <div id="add-user-modal" class="modal" style="display:none">
+      <div class="modal-header"><h3>Add Staff User</h3><button class="modal-close" onclick="hideModal('add-user-modal')">✕</button></div>
+      <div class="form-grid">
+        <div class="field"><label>Full Name *</label><input id="um-name" type="text" placeholder="Staff name"></div>
+        <div class="field"><label>Email *</label><input id="um-email" type="email" placeholder="staff@grocery.com"></div>
+        <div class="field"><label>Password *</label><input id="um-password" type="password" placeholder="Min 6 characters"></div>
+        <div class="field"><label>Role *</label>
+          <select id="um-role"><option value="cashier">Cashier</option><option value="admin">Admin</option></select>
+        </div>
+      </div>
+      <div class="modal-actions"><button class="btn-primary" onclick="saveUser()">Create User</button></div>
+    </div>
+    <!-- Invoice Success Modal -->
+    <div id="invoice-success-modal" class="modal small" style="display:none">
+      <div class="success-content">
+        <div class="success-icon">✅</div>
+        <h3>Invoice Created!</h3>
+        <p id="success-invoice-id" class="success-invoice-id"></p>
+        <p id="success-total" class="success-total"></p>
+        <div class="modal-actions">
+          <button class="btn-secondary" onclick="printLastInvoice()">🖨 Print</button>
+          <button class="btn-primary" onclick="newBill()">New Bill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/billing.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="/js/customers.js"></script>
+  <script src="/js/reports.js"></script>
+  <script src="/js/users.js"></script>
+</body>
+</html>
